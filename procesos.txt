@@ -1,0 +1,2 @@
+ 1256   ??  S      0:00.47 /Applications/BiniVideo.app/Contents/MacOS/BiniVideo
+ 1261   ??  S      0:01.82 /Applications/BiniVideo.app/Contents/MacOS/BiniVideo --ventana http://127.0.0.1:47812/?t=40ebb05699bb7868677ca6597c86d504
