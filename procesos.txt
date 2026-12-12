@@ -1,0 +1,12 @@
+
+ProcessName      Id MainWindowTitle
+-----------      -- ---------------
+BiniVideo      6512 BiniVideo
+BiniVideo      7852 
+msedgewebview2 1372 
+msedgewebview2 2072 
+msedgewebview2 7972 
+msedgewebview2 8200 
+msedgewebview2 8756 
+msedgewebview2 8840 
+

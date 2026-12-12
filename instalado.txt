@@ -1,0 +1,17 @@
+
+FullName                                                                        Length
+--------                                                                        ------
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\bin                       
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\BiniVideo.exe             7333888
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\BiniVideo.ico             30498
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\Desinstalar BiniVideo.exe 136215
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\LEEME.txt                 1086
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\LICENCIAS.txt             1039
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\msvcp140.dll              643512
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\vcruntime140_1.dll        50112
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\vcruntime140.dll          178616
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\webview.dll               105472
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\bin\deno.exe              101419296
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\bin\ffmpeg.exe            82797568
+C:\Users\runneradmin\AppData\Local\Programs\BiniVideo\bin\yt-dlp.exe            23634477
+

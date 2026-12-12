@@ -1,0 +1,87 @@
+{
+  "ajustes": {
+    "destConvertir": "D:\\a\\saavedrismo\\saavedrismo\\salida",
+    "destDescargar": "D:\\a\\saavedrismo\\saavedrismo\\salida",
+    "formatoConv": "wav",
+    "calidad": "normal",
+    "tamano": "original",
+    "acelerar": false,
+    "formatoYT": "mp3",
+    "lista": false,
+    "subtitulos": false,
+    "cookies": "",
+    "perfil": "",
+    "archivoCookies": "",
+    "ultimaRevYT": 1797092791
+  },
+  "arch": "amd64",
+  "avisos": null,
+  "cdSinPausas": false,
+  "descargas": "C:\\Users\\runneradmin\\Downloads",
+  "jobs": [
+    {
+      "id": 1,
+      "kind": "convertir",
+      "input": "D:\\a\\saavedrismo\\saavedrismo\\prueba video.mp4",
+      "name": "prueba video.mp4",
+      "status": "listo",
+      "progress": 1,
+      "detail": "Listo en 1 s",
+      "output": "D:\\a\\saavedrismo\\saavedrismo\\salida\\prueba video.mp3",
+      "error": "",
+      "format": "mp3",
+      "added": 1797092798160364500,
+      "concert": false
+    },
+    {
+      "id": 2,
+      "kind": "convertir",
+      "input": "D:\\a\\saavedrismo\\saavedrismo\\prueba video.mp4",
+      "name": "prueba video.mp4",
+      "status": "listo",
+      "progress": 1,
+      "detail": "Listo en 4 s",
+      "output": "D:\\a\\saavedrismo\\saavedrismo\\salida\\prueba video.webm",
+      "error": "",
+      "format": "webm",
+      "added": 1797092798170858900,
+      "concert": false
+    },
+    {
+      "id": 3,
+      "kind": "convertir",
+      "input": "D:\\a\\saavedrismo\\saavedrismo\\concierto.m4a",
+      "name": "concierto.m4a",
+      "status": "listo",
+      "progress": 1,
+      "detail": "6 canciones separadas (según las pausas del audio) · 1 s",
+      "output": "D:\\a\\saavedrismo\\saavedrismo\\salida\\concierto",
+      "error": "",
+      "format": "wav",
+      "added": 1797092798174339000,
+      "concert": true
+    },
+    {
+      "id": 4,
+      "kind": "descargar",
+      "input": "https://raw.githubusercontent.com/nikokubrick/saavedrismo/prueba-binivideo/concierto.m4a",
+      "name": "concierto",
+      "status": "listo",
+      "progress": 1,
+      "detail": "6 canciones separadas (según las pausas del audio)",
+      "output": "D:\\a\\saavedrismo\\saavedrismo\\salida\\concierto (2)",
+      "error": "",
+      "format": "mp3",
+      "added": 1797092798177928800,
+      "concert": true
+    }
+  ],
+  "modo": "ventana",
+  "so": "windows",
+  "version": "1.2",
+  "ytdlp": {
+    "version": "2026.12.06",
+    "updating": false,
+    "message": "yt-dlp ya está en la última versión."
+  }
+}

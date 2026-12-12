@@ -1,0 +1,20 @@
+
+FullName                                                          Length
+--------                                                          ------
+D:\a\saavedrismo\saavedrismo\salida\concierto                     
+D:\a\saavedrismo\saavedrismo\salida\concierto (2)                 
+D:\a\saavedrismo\saavedrismo\salida\prueba video.mp3              30236
+D:\a\saavedrismo\saavedrismo\salida\prueba video.webm             660328
+D:\a\saavedrismo\saavedrismo\salida\concierto\01 - Tema 1.wav     3232124
+D:\a\saavedrismo\saavedrismo\salida\concierto\02 - Tema 2.wav     3104124
+D:\a\saavedrismo\saavedrismo\salida\concierto\03 - Tema 3.wav     3568124
+D:\a\saavedrismo\saavedrismo\salida\concierto\04 - Tema 4.wav     3808124
+D:\a\saavedrismo\saavedrismo\salida\concierto\05 - Tema 5.wav     3952124
+D:\a\saavedrismo\saavedrismo\salida\concierto\06 - Tema 6.wav     2976124
+D:\a\saavedrismo\saavedrismo\salida\concierto (2)\01 - Tema 1.mp3 808479
+D:\a\saavedrismo\saavedrismo\salida\concierto (2)\02 - Tema 2.mp3 758331
+D:\a\saavedrismo\saavedrismo\salida\concierto (2)\03 - Tema 3.mp3 885951
+D:\a\saavedrismo\saavedrismo\salida\concierto (2)\04 - Tema 4.mp3 937539
+D:\a\saavedrismo\saavedrismo\salida\concierto (2)\05 - Tema 5.mp3 956439
+D:\a\saavedrismo\saavedrismo\salida\concierto (2)\06 - Tema 6.mp3 760131
+
