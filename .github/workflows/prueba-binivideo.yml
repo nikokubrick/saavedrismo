@@ -17,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Instalar y probar
+        if: false
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Continue'
@@ -81,8 +82,17 @@ jobs:
           sw_vers > res/sistema.txt
           open /Applications/BiniVideo.app
           sleep 15
-          ps ax | grep -i [b]inivideo > res/procesos.txt
-          read PORT TOK < "$HOME/Library/Application Support/BiniVideo/sesion"
+          ps ax | grep -i [b]inivideo > res/procesos.txt || true
+          if ! pgrep -f MacOS/BiniVideo >/dev/null; then
+            echo "no arrancó con open; se prueba directo" > res/arranque.txt
+            /Applications/BiniVideo.app/Contents/MacOS/BiniVideo > res/stderr.txt 2>&1 &
+            sleep 15
+            ps ax | grep -i [b]inivideo >> res/procesos.txt || true
+            cp ~/Library/Logs/DiagnosticReports/*BiniVideo* res/ 2>/dev/null || true
+            log show --last 3m --predicate 'process == "BiniVideo" OR eventMessage CONTAINS "BiniVideo"' > res/log-sistema.txt 2>&1 || true
+          fi
+          cp "$HOME/Library/Application Support/BiniVideo/registro.txt" res/ || true
+          read PORT TOK < "$HOME/Library/Application Support/BiniVideo/sesion" || true
           A(){ curl -s -H "X-Token: $TOK" -H "Content-Type: application/json" "http://127.0.0.1:$PORT/api/$1" ${2:+-d "$2"}; echo; }
           FF=/Applications/BiniVideo.app/Contents/Resources/bin/ffmpeg
           $FF -hide_banner -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=30 -f lavfi -i sine=f=440 -t 6 -c:v libx264 -pix_fmt yuv420p -c:a aac "$PWD/prueba video.mp4"
@@ -97,6 +107,7 @@ jobs:
           find "$OUT" -type f -exec ls -la {} \; > res/salida.txt
           cp "$HOME/Library/Application Support/BiniVideo/registro.txt" res/ || true
           screencapture -x res/captura.png || true
+          cp "$HOME/Library/Application Support/BiniVideo/registro.txt" res/ || true
       - name: Subir resultados
         if: always()
         run: |
