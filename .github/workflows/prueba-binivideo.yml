@@ -17,7 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Instalar y probar
-        if: false
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Continue'
@@ -78,8 +77,6 @@ jobs:
           mkdir -p res
           curl -sSfL -o app.zip "$BASE/${{ matrix.zip }}"
           ditto -x -k app.zip z && ls -la z
-          if [ "${{ matrix.os }}" = "macos-15-intel" ]; then B=bin/BiniVideo-amd64; else B=bin/BiniVideo-arm64; fi
-          cp "$B" z/BiniVideo.app/Contents/MacOS/BiniVideo && chmod 755 z/BiniVideo.app/Contents/MacOS/BiniVideo
           cp -R z/BiniVideo.app /Applications/ && xattr -cr /Applications/BiniVideo.app
           sw_vers > res/sistema.txt
           open /Applications/BiniVideo.app
