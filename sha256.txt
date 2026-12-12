@@ -15,3 +15,6 @@ e5678a09bb02894fbc6af15f3eec9bb7d31c46251d97e80d86dc975004acab3d  Limpiador-Mac.
 151d5fddbe312bc2f3bfe378341dc70a1f8c8a69f6b47a18e069d5acd7b9a3cf  Desarmador-Stems-1.1-Mac-AppleSilicon.zip
 5f35d92a4fa8c94c19b2e0b373bb3ec1477b8fce30617fabb453330f07def207  Desarmador-Stems-1.1-Mac-Intel.zip
 8789675a6b7c17071949bff23ed8c4b68d2e53d53c26c0bc47557421114ea291  Rearmador-Instalador-1.0.exe
+a81b4918612a53fb49eb1c87fa438a347b3e8b1c402c9a6fa8dc86ffbd61e2bb  BiniVideo-1.2-Mac-AppleSilicon.zip
+4657cc722117209f77a26a22d1ebb9d458b0f221fcf2edfb0eecd6109b5d5dbc  BiniVideo-1.2-Mac-Intel.zip
+ef9961ded585a25695aa836570645aea4ba614b32597707e2f442dde903d0029  BiniVideo-Instalador-1.2.exe
