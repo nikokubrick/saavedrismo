@@ -1,0 +1,105 @@
+name: Prueba BiniVideo
+
+on:
+  push:
+    branches: [ prueba-binivideo ]
+
+permissions:
+  contents: write
+
+env:
+  BASE: https://github.com/nikokubrick/saavedrismo/releases/download/descargas
+  CONCIERTO_URL: https://raw.githubusercontent.com/nikokubrick/saavedrismo/prueba-binivideo/concierto.m4a
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar y probar
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force res | Out-Null
+          Invoke-WebRequest "$env:BASE/BiniVideo-Instalador-1.2.exe" -OutFile inst.exe
+          Start-Process .\inst.exe -ArgumentList '/S' -Wait
+          $dir = "$env:LOCALAPPDATA\Programs\BiniVideo"
+          Get-ChildItem -Recurse $dir | Select-Object FullName, Length | Out-File res\instalado.txt
+          Start-Process "$dir\BiniVideo.exe"
+          Start-Sleep 12
+          Get-Process | Where-Object { $_.ProcessName -like 'BiniVideo*' -or $_.ProcessName -like 'msedgewebview2*' } | Select-Object ProcessName, Id, MainWindowTitle | Out-File res\procesos.txt
+          $ses = (Get-Content "$env:LOCALAPPDATA\BiniVideo\sesion").Split(' ')
+          $u = "http://127.0.0.1:$($ses[0])/api"
+          $h = @{ 'X-Token' = $ses[1] }
+          function Api($p, $b) { if ($b) { Invoke-RestMethod -Method Post -Uri "$u/$p" -Headers $h -ContentType 'application/json' -Body ($b | ConvertTo-Json -Depth 5) } else { Invoke-RestMethod -Uri "$u/$p" -Headers $h } }
+          & "$dir\bin\ffmpeg.exe" -hide_banner -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=30 -f lavfi -i sine=f=440 -t 6 -c:v libx264 -pix_fmt yuv420p -c:a aac "$PWD\prueba video.mp4"
+          $out = "$PWD\salida"; New-Item -ItemType Directory -Force $out | Out-Null
+          Api 'convertir' @{ paths = @("$PWD\prueba video.mp4"); formato = 'mp3'; calidad = 'normal'; tamano = 'original'; destino = $out } | Out-File -Append res\api.txt
+          Api 'convertir' @{ paths = @("$PWD\prueba video.mp4"); formato = 'webm'; calidad = 'liviana'; tamano = '480'; destino = $out } | Out-File -Append res\api.txt
+          Api 'convertir' @{ paths = @("$PWD\concierto.m4a"); formato = 'wav'; calidad = 'normal'; destino = $out; concierto = $true } | Out-File -Append res\api.txt
+          Api 'descargar' @{ urls = @($env:CONCIERTO_URL); formato = 'mp3'; destino = $out; concierto = $true; canciones = 6 } | Out-File -Append res\api.txt
+          Start-Sleep 60
+          $st = Api 'estado'
+          $st | ConvertTo-Json -Depth 6 | Out-File res\estado.json
+          (Api 'cd/unidad') | ConvertTo-Json | Out-File res\cd.json
+          Get-ChildItem -Recurse $out | Select-Object FullName, Length | Out-File res\salida.txt
+          Copy-Item "$env:LOCALAPPDATA\BiniVideo\registro.txt" res\ -ErrorAction SilentlyContinue
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$PWD\res\captura.png")
+      - name: Subir resultados
+        if: always()
+        shell: bash
+        run: |
+          cd res && git init -q && git checkout -q -b resultados-binivideo-windows && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Resultados Windows"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" resultados-binivideo-windows
+
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            zip: BiniVideo-1.2-Mac-AppleSilicon.zip
+            rama: resultados-binivideo-mac-applesilicon
+          - os: macos-15-intel
+            zip: BiniVideo-1.2-Mac-Intel.zip
+            rama: resultados-binivideo-mac-intel
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar y probar
+        run: |
+          set -x
+          mkdir -p res
+          curl -sSfL -o app.zip "$BASE/${{ matrix.zip }}"
+          ditto -x -k app.zip z && ls -la z
+          cp -R z/BiniVideo.app /Applications/ && xattr -cr /Applications/BiniVideo.app
+          sw_vers > res/sistema.txt
+          open /Applications/BiniVideo.app
+          sleep 15
+          ps ax | grep -i [b]inivideo > res/procesos.txt
+          read PORT TOK < "$HOME/Library/Application Support/BiniVideo/sesion"
+          A(){ curl -s -H "X-Token: $TOK" -H "Content-Type: application/json" "http://127.0.0.1:$PORT/api/$1" ${2:+-d "$2"}; echo; }
+          FF=/Applications/BiniVideo.app/Contents/Resources/bin/ffmpeg
+          $FF -hide_banner -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=30 -f lavfi -i sine=f=440 -t 6 -c:v libx264 -pix_fmt yuv420p -c:a aac "$PWD/prueba video.mp4"
+          OUT="$PWD/salida"; mkdir -p "$OUT"
+          A convertir "{\"paths\":[\"$PWD/prueba video.mp4\"],\"formato\":\"mov\",\"calidad\":\"normal\",\"acelerar\":true,\"destino\":\"$OUT\"}" >> res/api.txt
+          A convertir "{\"paths\":[\"$PWD/prueba video.mp4\"],\"formato\":\"gif\",\"calidad\":\"liviana\",\"destino\":\"$OUT\"}" >> res/api.txt
+          A convertir "{\"paths\":[\"$PWD/concierto.m4a\"],\"formato\":\"wav\",\"calidad\":\"normal\",\"destino\":\"$OUT\",\"concierto\":true}" >> res/api.txt
+          A descargar "{\"urls\":[\"$CONCIERTO_URL\"],\"formato\":\"mp3\",\"destino\":\"$OUT\",\"concierto\":true,\"canciones\":6}" >> res/api.txt
+          sleep 60
+          A estado > res/estado.json
+          A cd/unidad > res/cd.json
+          find "$OUT" -type f -exec ls -la {} \; > res/salida.txt
+          cp "$HOME/Library/Application Support/BiniVideo/registro.txt" res/ || true
+          screencapture -x res/captura.png || true
+      - name: Subir resultados
+        if: always()
+        run: |
+          cd res && git init -q && git checkout -q -b ${{ matrix.rama }} && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Resultados Mac"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ${{ matrix.rama }}
