@@ -78,6 +78,8 @@ jobs:
           mkdir -p res
           curl -sSfL -o app.zip "$BASE/${{ matrix.zip }}"
           ditto -x -k app.zip z && ls -la z
+          if [ "${{ matrix.os }}" = "macos-15-intel" ]; then B=bin/BiniVideo-amd64; else B=bin/BiniVideo-arm64; fi
+          cp "$B" z/BiniVideo.app/Contents/MacOS/BiniVideo && chmod 755 z/BiniVideo.app/Contents/MacOS/BiniVideo
           cp -R z/BiniVideo.app /Applications/ && xattr -cr /Applications/BiniVideo.app
           sw_vers > res/sistema.txt
           open /Applications/BiniVideo.app
@@ -86,6 +88,8 @@ jobs:
           if ! pgrep -f MacOS/BiniVideo >/dev/null; then
             echo "no arrancó con open; se prueba directo" > res/arranque.txt
             /Applications/BiniVideo.app/Contents/MacOS/BiniVideo > res/stderr.txt 2>&1 &
+            sleep 5
+            cp bin/BiniVideo-amd64-dbg /tmp/dbg && chmod 755 /tmp/dbg && (cd /Applications/BiniVideo.app/Contents/MacOS && GOTRACEBACK=crash /tmp/dbg > "$GITHUB_WORKSPACE/res/stderr-dbg.txt" 2>&1 &)
             sleep 15
             ps ax | grep -i [b]inivideo >> res/procesos.txt || true
             cp ~/Library/Logs/DiagnosticReports/*BiniVideo* res/ 2>/dev/null || true
