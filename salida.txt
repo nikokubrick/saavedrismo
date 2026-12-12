@@ -1,0 +1,14 @@
+-rw-r--r--  1 runner  staff  2976124 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto/06 - Tema 6.wav
+-rw-r--r--  1 runner  staff  3232124 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto/01 - Tema 1.wav
+-rw-r--r--  1 runner  staff  3952124 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto/05 - Tema 5.wav
+-rw-r--r--  1 runner  staff  3568124 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto/03 - Tema 3.wav
+-rw-r--r--  1 runner  staff  3808124 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto/04 - Tema 4.wav
+-rw-r--r--  1 runner  staff  3104124 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto/02 - Tema 2.wav
+-rw-r--r--  1 runner  staff  852110 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto (2)/03 - Tema 3.mp3
+-rw-r--r--  1 runner  staff  922058 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto (2)/05 - Tema 5.mp3
+-rw-r--r--  1 runner  staff  715814 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto (2)/02 - Tema 2.mp3
+-rw-r--r--  1 runner  staff  910178 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto (2)/04 - Tema 4.mp3
+-rw-r--r--  1 runner  staff  711350 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto (2)/06 - Tema 6.mp3
+-rw-r--r--  1 runner  staff  768770 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/concierto (2)/01 - Tema 1.mp3
+-rw-r--r--  1 runner  staff  2757723 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/prueba video.mov
+-rw-r--r--  1 runner  staff  534598 Dec 12 16:26 /Users/runner/work/saavedrismo/saavedrismo/salida/prueba video.gif
